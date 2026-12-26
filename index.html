@@ -1,1 +1,530 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق إنجليزي المنهاج الأردني - الصف الخامس</title>
+    <style>
+        :root {
+            --bg: #f4f7f6;
+            --card: #ffffff;
+            --primary: #5b8c85;
+            --primary-dark: #436c66;
+            --accent: #f3a683;
+            --soft-blue: #e8f1f5;
+            --soft-green: #e6f4ea;
+            --soft-red: #fce8e6;
+            --text: #2d3436;
+            --muted: #636e72;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 16px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            padding: 18px 16px;
+            border-radius: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(91, 140, 133, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.35rem;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            font-size: 0.9rem;
+            opacity: 0.92;
+        }
+
+        .score-bar {
+            background: var(--card);
+            padding: 10px 16px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-weight: bold;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        /* التبويبات */
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tab-btn {
+            background: var(--card);
+            border: 2px solid transparent;
+            padding: 10px 6px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* بطاقات المعاني */
+        .vocab-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            cursor: pointer;
+            border-right: 5px solid var(--accent);
+            transition: transform 0.15s;
+        }
+
+        .vocab-card:active {
+            transform: scale(0.98);
+        }
+
+        .vocab-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-en {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            direction: ltr;
+        }
+
+        .speak-btn {
+            background: var(--soft-blue);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .speak-btn:hover {
+            background: #d1e4ed;
+        }
+
+        .vocab-details {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #ddd;
+            display: none;
+        }
+
+        .vocab-card.open .vocab-details {
+            display: block;
+        }
+
+        .word-ar {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #e17055;
+        }
+
+        .phonetic {
+            font-size: 0.85rem;
+            color: var(--muted);
+            direction: ltr;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .example {
+            font-size: 0.92rem;
+            color: var(--text);
+            margin-top: 6px;
+            background: #f9f9f9;
+            padding: 8px;
+            border-radius: 8px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        /* قسم الترجمة */
+        .sentence-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .sentence-en {
+            font-size: 1.1rem;
+            font-weight: bold;
+            direction: ltr;
+            text-align: left;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .sentence-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .small-btn {
+            background: var(--soft-blue);
+            border: none;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            cursor: pointer;
+        }
+
+        .translation-text {
+            margin-top: 10px;
+            padding: 10px;
+            background: var(--soft-green);
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* قسم القاعدة */
+        .grammar-box {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+        }
+
+        .rule-item {
+            background: var(--soft-blue);
+            padding: 12px;
+            border-radius: 10px;
+            margin: 12px 0;
+        }
+
+        .rule-item code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #d63031;
+            font-weight: bold;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* قسم الاختبار */
+        .quiz-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .quiz-q {
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: right;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 11px 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: var(--soft-blue);
+            border-color: var(--primary);
+        }
+
+        .option-btn.correct {
+            background: var(--soft-green);
+            border-color: #2e7d32;
+            color: #1b5e20;
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background: var(--soft-red);
+            border-color: #c62828;
+            color: #b71c1c;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            padding: 10px;
+            background: #fff8e1;
+            border-right: 4px solid #ffb300;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .hint {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🇬🇧 إنجليزي المنهاج الأردني</h1>
+        <p>الصف الخامس – الوحدة الأولى (نطق بريطاني UK)</p>
+    </header>
+
+    <div class="score-bar">
+        <span>نقاطك في الاختبار:</span>
+        <span>⭐ <span id="score">0</span> / <span id="total-q">4</span></span>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('vocab', this)">1. المعاني</button>
+        <button class="tab-btn" onclick="showTab('reading', this)">2. الترجمة</button>
+        <button class="tab-btn" onclick="showTab('grammar', this)">3. القاعدة</button>
+        <button class="tab-btn" onclick="showTab('quiz', this)">4. اختبر نفسك</button>
+    </div>
+
+    <!-- 1. قسم المعاني -->
+    <div id="vocab" class="section active">
+        <div class="hint">اضغط على البطاقة لإظهار المعنى، واضغط 🔊 لسماع النطق البريطاني</div>
+        <div id="vocab-list"></div>
+    </div>
+
+    <!-- 2. قسم القراءة والترجمة -->
+    <div id="reading" class="section">
+        <div class="hint">استمع للجملة وحاول ترجمتها بنفسك قبل الضغط على "إظهار الترجمة"</div>
+        <div id="reading-list"></div>
+    </div>
+
+    <!-- 3. قسم القاعدة -->
+    <div id="grammar" class="section">
+        <div class="grammar-box">
+            <h2 style="margin-top:0; color:var(--primary-dark);">قاعدة المضارع البسيط (Present Simple)</h2>
+            <p>نستخدم ظروف التكرار (مثل <b>always</b> دائماً، <b>usually</b> عادةً، <b>never</b> أبداً) لنخبر عن عدد مرات فعل الشيء.</p>
+
+            <div class="rule-item">
+                <b>1. مع المفرد (<code>He / She / It</code>):</b><br>
+                نضيف حرف <code>s</code> أو <code>es</code> إلى نهاية الفعل.<br>
+                <span style="direction:ltr; display:block; margin-top:4px;">مثال: She always <b>reads</b> books.</span>
+            </div>
+
+            <div class="rule-item">
+                <b>2. مع الجمع والمتكلم (<code>I / We / You / They</code>):</b><br>
+                يبقى الفعل كما هو <b>بدون</b> أي إضافة.<br>
+                <span style="direction:ltr; display:block; margin-top:4px;">مثال: I usually <b>read</b> books.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. قسم الاختبار -->
+    <div id="quiz" class="section">
+        <div class="hint">اختر الإجابة الصحيحة وسيظهر لك الشرح فوراً</div>
+        <div id="quiz-list"></div>
+    </div>
+</div>
+
+<script>
+    // دالة النطق البريطاني (en-GB) المطابق للمنهاج الأردني
+    function speakUK(text, event) {
+        if (event) event.stopPropagation();
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-GB';
+        utterance.rate = 0.85; // سرعة واضحة ومناسبة للطلاب
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // التبديل بين التبويبات
+    function showTab(tabId, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // بيانات المعاني
+    const vocabData = [
+        { en: "Library", ar: "مكتبة", ph: "/ˈlaɪbrəri/", ex: "I read books in the school library." },
+        { en: "Favourite", ar: "مفضّل (إملاء بريطاني بحرف u)", ph: "/ˈfeɪvərɪt/", ex: "My favourite subject is English." },
+        { en: "Always", ar: "دائماً (100%)", ph: "/ˈɔːlweɪz/", ex: "I always brush my teeth." },
+        { en: "Usually", ar: "عادةً (80%)", ph: "/ˈjuːʒuəli/", ex: "He usually goes to school by bus." },
+        { en: "Sometimes", ar: "أحياناً (50%)", ph: "/ˈsʌmtaɪmz/", ex: "We sometimes play football." },
+        { en: "Never", ar: "أبداً (0%)", ph: "/ˈnevə/", ex: "She never wakes up late." }
+    ];
+
+    const vocabContainer = document.getElementById('vocab-list');
+    vocabData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'vocab-card';
+        card.onclick = () => card.classList.toggle('open');
+        card.innerHTML = `
+            <div class="vocab-top">
+                <span class="word-en">${item.en}</span>
+                <button class="speak-btn" onclick="speakUK('${item.en}', event)" title="استمع للنطق البريطاني">🔊</button>
+            </div>
+            <div class="vocab-details">
+                <div class="word-ar">${item.ar}</div>
+                <div class="phonetic">${item.ph}</div>
+                <div class="example">${item.ex}</div>
+            </div>
+        `;
+        vocabContainer.appendChild(card);
+    });
+
+    // بيانات القراءة والترجمة
+    const readingData = [
+        { en: "I always go to the school library on Monday.", ar: "أنا أذهب دائماً إلى مكتبة المدرسة يوم الإثنين." },
+        { en: "My favourite subject is English.", ar: "مادتي المفضلة هي اللغة الإنجليزية." },
+        { en: "She usually helps her mother in the kitchen.", ar: "هي عادةً تساعد والدتها في المطبخ." }
+    ];
+
+    const readingContainer = document.getElementById('reading-list');
+    readingData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'sentence-card';
+        card.innerHTML = `
+            <div class="sentence-en">${item.en}</div>
+            <div class="sentence-actions">
+                <button class="small-btn" onclick="speakUK('${item.en}')">🔊 استمع للجملة</button>
+                <button class="small-btn" onclick="toggleTrans(${idx})">👁️ إظهار / إخفاء الترجمة</button>
+            </div>
+            <div class="translation-text" id="trans-${idx}">${item.ar}</div>
+        `;
+        readingContainer.appendChild(card);
+    });
+
+    function toggleTrans(idx) {
+        const el = document.getElementById(`trans-${idx}`);
+        el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // بيانات الاختبار
+    const quizData = [
+        {
+            q: "1. He usually ________ to school by bus.",
+            options: ["go", "goes", "going"],
+            correct: 1,
+            exp: "لأن الفاعل هو (He) مفرد، يجب أن نضيف (es) للفعل (go) في المضارع البسيط."
+        },
+        {
+            q: "2. ما معنى كلمة Library؟",
+            options: ["ملعب", "مكتبة", "مختبر"],
+            correct: 1,
+            exp: "كلمة Library تعني مكتبة نقرأ فيها الكتب، أما الملعب فهو Playground."
+        },
+        {
+            q: "3. صح أم خطأ: We always visits our grandmother on Friday.",
+            options: ["صح", "خطأ"],
+            correct: 1,
+            exp: "خطأ! مع الضمير (We) لا نضيف حرف (s) للفعل. الصحيح هو: We always visit."
+        },
+        {
+            q: "4. إذا كنت لا تفعل الشيء إطلاقاً (0%)، أي كلمة تختار؟",
+            options: ["Always", "Sometimes", "Never"],
+            correct: 2,
+            exp: "كلمة Never تعني أبداً (0%)، بينما Always تعني دائماً (100%)."
+        }
+    ];
+
+    let score = 0;
+    const quizContainer = document.getElementById('quiz-list');
+    document.getElementById('total-q').textContent = quizData.length;
+
+    quizData.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+        let optsHTML = item.options.map((opt, oIdx) =>
+            `<button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>`
+        ).join('');
+        card.innerHTML = `
+            <div class="quiz-q">${item.q}</div>
+            <div id="opts-${qIdx}">${optsHTML}</div>
+            <div class="explanation" id="exp-${qIdx}">💡 <b>الشرح:</b> ${item.exp}</div>
+        `;
+        quizContainer.appendChild(card);
+    });
+
+    function checkAnswer(qIdx, oIdx, btn) {
+        const parent = document.getElementById(`opts-${qIdx}`);
+        const buttons = parent.querySelectorAll('.option-btn');
+        const correctIdx = quizData[qIdx].correct;
+
+        buttons.forEach(b => b.disabled = true);
+
+        if (oIdx === correctIdx) {
+            btn.classList.add('correct');
+            score++;
+            document.getElementById('score').textContent = score;
+        } else {
+            btn.classList.add('wrong');
+            buttons[correctIdx].classList.add('correct');
+        }
+
+        document.getElementById(`exp-${qIdx}`).style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
